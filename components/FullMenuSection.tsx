@@ -1,9 +1,17 @@
 'use client';
 
-import { useDeferredValue, useMemo, useState } from 'react';
+import { useDeferredValue, useEffect, useMemo, useState } from 'react';
 import Image from 'next/image';
-import { ArrowUpRight, FileText, Printer, Search, X } from 'lucide-react';
-import { motion, useReducedMotion } from 'motion/react';
+import {
+  ArrowUp,
+  ArrowUpRight,
+  Download,
+  FileText,
+  Printer,
+  Search,
+  X,
+} from 'lucide-react';
+import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 import {
   MENU_CATEGORIES,
   MENU_ITEMS,
@@ -15,6 +23,7 @@ import { siteConfig } from '@/data/siteConfig';
 import {
   filterMenuItems,
   formatINR,
+  getCategoryCounts,
   groupMenuBySubCategory,
   type DietaryFilter,
 } from '@/lib/menu-utils';
@@ -64,8 +73,27 @@ export default function FullMenuSection({
   const [dietary, setDietary] = useState<DietaryFilter>('all');
   const [query, setQuery] = useState('');
   const [printPreview, setPrintPreview] = useState(false);
+  const [showBackToTop, setShowBackToTop] = useState(false);
   const deferredQuery = useDeferredValue(query);
   const prefersReduced = useReducedMotion();
+
+  useEffect(() => {
+    let rafId = 0;
+    const onScroll = () => {
+      if (rafId !== 0) return;
+      rafId = window.requestAnimationFrame(() => {
+        rafId = 0;
+        setShowBackToTop(window.scrollY > 720);
+      });
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => {
+      window.removeEventListener('scroll', onScroll);
+      if (rafId !== 0) window.cancelAnimationFrame(rafId);
+    };
+  }, []);
+
+  const categoryCounts = useMemo(() => getCategoryCounts(MENU_ITEMS), []);
 
   const filteredItems = useMemo(
     () =>
@@ -88,6 +116,9 @@ export default function FullMenuSection({
   const handlePrint = () => {
     window.print();
   };
+
+  const toSubCategoryAnchor = (label: string) =>
+    `menu-group-${label.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`;
 
   return (
     <section
@@ -135,11 +166,19 @@ export default function FullMenuSection({
             <p className="text-[13px] text-[#46423D]">
               Showing compact editorial paper layout ready for printing or PDF export.
             </p>
-            <div className="flex items-center gap-3">
+            <div className="flex flex-wrap items-center gap-3">
+              <a
+                href={siteConfig.links.menuPdf}
+                download={siteConfig.links.menuPdfFilename}
+                className="inline-flex items-center gap-2 rounded-none border border-[#0B0A09] bg-[#F5C300] px-4 py-2 text-[12px] font-semibold uppercase tracking-[0.08em] text-[#0B0A09] transition-colors duration-150 hover:bg-[#0B0A09] hover:text-[#FFFFFF] whitespace-nowrap"
+              >
+                <Download className="w-3.5 h-3.5" />
+                <span>Download PDF</span>
+              </a>
               <button
                 type="button"
                 onClick={handlePrint}
-                className="inline-flex items-center gap-2 rounded-none border border-[#0B0A09] bg-[#0B0A09] px-4 py-2 text-[12px] font-semibold uppercase tracking-[0.08em] text-[#FFFFFF] hover:bg-[#F5C300] hover:text-[#0B0A09]"
+                className="inline-flex items-center gap-2 rounded-none border border-[#0B0A09] bg-[#0B0A09] px-4 py-2 text-[12px] font-semibold uppercase tracking-[0.08em] text-[#FFFFFF] hover:bg-[#F5C300] hover:text-[#0B0A09] whitespace-nowrap"
               >
                 <Printer className="w-3.5 h-3.5" />
                 <span>Print / Save PDF</span>
@@ -148,7 +187,7 @@ export default function FullMenuSection({
                 type="button"
                 data-testid="exit-print-preview"
                 onClick={() => setPrintPreview(false)}
-                className="inline-flex items-center gap-2 rounded-none border border-[#0B0A09] bg-[#FFFFFF] px-4 py-2 text-[12px] font-semibold uppercase tracking-[0.08em] text-[#0B0A09] hover:bg-[#FAF7F2]"
+                className="inline-flex items-center gap-2 rounded-none border border-[#0B0A09] bg-[#FFFFFF] px-4 py-2 text-[12px] font-semibold uppercase tracking-[0.08em] text-[#0B0A09] hover:bg-[#FAF7F2] whitespace-nowrap"
               >
                 <X className="w-3.5 h-3.5" />
                 <span>Interactive menu</span>
@@ -185,11 +224,21 @@ export default function FullMenuSection({
               {filteredItems.length} of {MENU_ITEMS.length} items
             </p>
 
+            <a
+              href={siteConfig.links.menuPdf}
+              download={siteConfig.links.menuPdfFilename}
+              data-testid="download-menu-pdf"
+              className="inline-flex items-center gap-1.5 rounded-none border border-[#0B0A09] bg-[#0B0A09] px-3.5 py-2 text-[12px] font-semibold uppercase tracking-[0.08em] text-[#FFFFFF] transition-colors duration-150 hover:bg-[#F5C300] hover:text-[#0B0A09] whitespace-nowrap"
+            >
+              <Download className="w-3.5 h-3.5" />
+              <span>Download Menu (PDF)</span>
+            </a>
+
             <button
               type="button"
               data-testid="toggle-print-preview"
               onClick={() => setPrintPreview(true)}
-              className="inline-flex items-center gap-1.5 rounded-none border border-[#0B0A09] bg-[#FFFFFF] px-3.5 py-2 text-[12px] font-semibold uppercase tracking-[0.08em] text-[#0B0A09] transition-colors duration-150 hover:bg-[#FAF7F2]"
+              className="inline-flex items-center gap-1.5 rounded-none border border-[#0B0A09] bg-[#FFFFFF] px-3.5 py-2 text-[12px] font-semibold uppercase tracking-[0.08em] text-[#0B0A09] transition-colors duration-150 hover:bg-[#FAF7F2] whitespace-nowrap"
             >
               <FileText className="w-3.5 h-3.5" />
               <span>Printable view</span>
@@ -199,10 +248,10 @@ export default function FullMenuSection({
               type="button"
               data-testid="print-menu-button"
               onClick={handlePrint}
-              className="inline-flex items-center gap-1.5 rounded-none border border-[#0B0A09] bg-[#0B0A09] px-3.5 py-2 text-[12px] font-semibold uppercase tracking-[0.08em] text-[#FFFFFF] transition-colors duration-150 hover:bg-[#F5C300] hover:text-[#0B0A09]"
+              className="inline-flex items-center gap-1.5 rounded-none border border-[#0B0A09] bg-[#FFFFFF] px-3.5 py-2 text-[12px] font-semibold uppercase tracking-[0.08em] text-[#0B0A09] transition-colors duration-150 hover:bg-[#FAF7F2] whitespace-nowrap"
             >
               <Printer className="w-3.5 h-3.5" />
-              <span>Print menu</span>
+              <span>Print</span>
             </button>
 
             <a
@@ -232,6 +281,7 @@ export default function FullMenuSection({
           >
             {MENU_CATEGORIES.map((category) => {
               const isActive = activeCategory === category.id;
+              const count = categoryCounts[category.id];
               return (
                 <button
                   key={category.id}
@@ -246,6 +296,13 @@ export default function FullMenuSection({
                   }`}
                 >
                   <span>{category.label}</span>
+                  <span
+                    className={`ml-1.5 text-[11px] tabular-nums ${
+                      isActive ? 'text-[#8C6200]' : 'text-[#6B655D]/70'
+                    }`}
+                  >
+                    {count}
+                  </span>
                   {isActive && (
                     <motion.span
                       layoutId="active-menu-tab-underline"
@@ -287,41 +344,89 @@ export default function FullMenuSection({
               )}
             </div>
 
-            <div
-              role="group"
-              aria-label="Filter by diet"
-              className="relative inline-flex items-center border border-[#0B0A09] divide-x divide-[#0B0A09] self-start sm:self-auto"
-            >
-              {DIETARY_OPTIONS.map((option) => {
-                const selected = dietary === option.id;
-                return (
-                  <button
-                    key={option.id}
-                    type="button"
-                    aria-pressed={selected}
-                    onClick={() => setDietary(option.id)}
-                    className={`relative rounded-none px-4 py-1.5 text-[12px] font-semibold uppercase tracking-[0.08em] transition-colors duration-200 ${
-                      selected
-                        ? 'text-[#FFFFFF]'
-                        : 'bg-[#FFFFFF] text-[#0B0A09] hover:bg-[#FAF7F2]'
-                    }`}
-                  >
-                    {selected && (
-                      <motion.span
-                        layoutId="dietary-filter-bg"
-                        transition={{
-                          duration: prefersReduced ? 0 : 0.22,
-                          ease: EDITORIAL_EASE,
-                        }}
-                        className="absolute inset-0 bg-[#0B0A09]"
-                      />
-                    )}
-                    <span className="relative z-10">{option.label}</span>
-                  </button>
-                );
-              })}
+            <div className="flex flex-wrap items-center gap-4 self-start sm:self-auto">
+              {/* Unboxed FSSAI dietary key */}
+              <div
+                aria-label="Dietary key"
+                className="hidden md:flex items-center gap-3 text-[11px] font-medium text-[#46423D]"
+              >
+                <span className="inline-flex items-center gap-1.5">
+                  <span className="inline-flex h-[12px] w-[12px] items-center justify-center border border-[#1E6B3A]">
+                    <span className="h-[5px] w-[5px] rounded-full bg-[#1E6B3A]" />
+                  </span>
+                  <span>Veg</span>
+                </span>
+                <span className="inline-flex items-center gap-1.5">
+                  <span className="inline-flex h-[12px] w-[12px] items-center justify-center border border-[#9A5B13]">
+                    <span className="h-[5px] w-[5px] rounded-full bg-[#9A5B13]" />
+                  </span>
+                  <span>Egg</span>
+                </span>
+                <span className="inline-flex items-center gap-1.5">
+                  <span className="inline-flex h-[12px] w-[12px] items-center justify-center border border-[#B93124]">
+                    <span className="h-[5px] w-[5px] rounded-full bg-[#B93124]" />
+                  </span>
+                  <span>Non-veg</span>
+                </span>
+              </div>
+
+              <div
+                role="group"
+                aria-label="Filter by diet"
+                className="relative inline-flex items-center border border-[#0B0A09] divide-x divide-[#0B0A09]"
+              >
+                {DIETARY_OPTIONS.map((option) => {
+                  const selected = dietary === option.id;
+                  return (
+                    <button
+                      key={option.id}
+                      type="button"
+                      aria-pressed={selected}
+                      onClick={() => setDietary(option.id)}
+                      className={`relative rounded-none px-4 py-1.5 text-[12px] font-semibold uppercase tracking-[0.08em] transition-colors duration-200 ${
+                        selected
+                          ? 'text-[#FFFFFF]'
+                          : 'bg-[#FFFFFF] text-[#0B0A09] hover:bg-[#FAF7F2]'
+                      }`}
+                    >
+                      {selected && (
+                        <motion.span
+                          layoutId="dietary-filter-bg"
+                          transition={{
+                            duration: prefersReduced ? 0 : 0.22,
+                            ease: EDITORIAL_EASE,
+                          }}
+                          className="absolute inset-0 bg-[#0B0A09]"
+                        />
+                      )}
+                      <span className="relative z-10">{option.label}</span>
+                    </button>
+                  );
+                })}
+              </div>
             </div>
           </div>
+
+          {/* Clean subsection quick-jump index when multiple groups are visible */}
+          {groupedSections.length > 2 && (
+            <nav
+              aria-label="Jump to menu section"
+              className="py-2.5 border-t border-[#0B0A09]/10 flex items-center gap-4 overflow-x-auto no-scrollbar text-[12px] text-[#46423D]"
+            >
+              <span className="shrink-0 text-[11px] font-semibold uppercase tracking-[0.12em] text-[#8C6200]">
+                Jump to:
+              </span>
+              {groupedSections.map((group) => (
+                <a
+                  key={group.subCategory}
+                  href={`#${toSubCategoryAnchor(group.subCategory)}`}
+                  className="shrink-0 whitespace-nowrap font-medium text-[#46423D] transition-colors hover:text-[#0B0A09] hover:underline underline-offset-4"
+                >
+                  {group.subCategory}
+                </a>
+              ))}
+            </nav>
+          )}
         </div>
       </div>
 
@@ -351,7 +456,11 @@ export default function FullMenuSection({
         ) : (
           <div className="space-y-14 lg:space-y-16 print:space-y-8">
             {groupedSections.map((group) => (
-              <div key={group.subCategory} className="print-section-group">
+              <div
+                key={group.subCategory}
+                id={toSubCategoryAnchor(group.subCategory)}
+                className="print-section-group scroll-mt-[215px]"
+              >
                 <div className="flex items-baseline justify-between pb-3 border-b border-[#0B0A09] mb-2 print-keep-with-next">
                   <h3 className="font-display text-[clamp(1.5rem,2.6vw,2.15rem)] font-bold uppercase leading-[1.05] text-[#0B0A09] print:text-[20px]">
                     {group.subCategory}
@@ -375,8 +484,8 @@ export default function FullMenuSection({
                       <li
                         key={item.id}
                         className={`print-menu-row ${
-                          printPreview ? 'py-3' : 'py-5'
-                        } print:py-2.5 border-b border-[#0B0A09]/15 flex items-start justify-between gap-4`}
+                          printPreview ? 'py-3' : 'py-5 px-2 -mx-2 transition-colors duration-150 hover:bg-[#F5F2EB]/70'
+                        } print:py-2.5 print:px-0 print:mx-0 border-b border-[#0B0A09]/15 flex items-start justify-between gap-4`}
                       >
                         <div className="flex items-start gap-3 min-w-0 flex-1">
                           <DietaryMark type={item.dietary} />
@@ -436,6 +545,30 @@ export default function FullMenuSection({
           </div>
         )}
       </div>
+
+      {/* Subtle floating back-to-top control when browsing deep down the 141-item menu */}
+      <AnimatePresence>
+        {showBackToTop && !printPreview && (
+          <motion.button
+            type="button"
+            initial={prefersReduced ? { opacity: 1 } : { opacity: 0, y: 12 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={prefersReduced ? { opacity: 0 } : { opacity: 0, y: 12 }}
+            transition={{ duration: 0.22, ease: EDITORIAL_EASE }}
+            onClick={() =>
+              window.scrollTo({
+                top: 0,
+                behavior: prefersReduced ? 'auto' : 'smooth',
+              })
+            }
+            aria-label="Scroll back to top of menu"
+            className="fixed bottom-20 right-4 md:bottom-6 md:right-6 z-40 inline-flex items-center gap-2 border border-[#0B0A09] bg-[#0B0A09] px-4 py-2.5 text-[12px] font-semibold uppercase tracking-[0.1em] text-[#FFFFFF] shadow-[0_10px_25px_rgba(11,10,9,0.22)] transition-colors duration-200 hover:bg-[#F5C300] hover:text-[#0B0A09] print:hidden"
+          >
+            <ArrowUp className="w-3.5 h-3.5" />
+            <span>Top</span>
+          </motion.button>
+        )}
+      </AnimatePresence>
     </section>
   );
 }

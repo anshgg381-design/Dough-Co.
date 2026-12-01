@@ -42,6 +42,8 @@ export const siteConfig = {
     maps: 'https://share.google/Fdg0BCh6dNpIWOQpK',
     zomato: 'https://www.zomato.com/panipat/dough-co-model-town/order',
     instagram: 'https://www.instagram.com/doughandco_india/?hl=en',
+    menuPdf: '/assets/aistudio/_Dough___Co._Menu__1__compressed_d243a0ba.pdf',
+    menuPdfFilename: 'Dough-and-Co-Menu.pdf',
   },
   hours: {
     timeZone: 'Asia/Kolkata',

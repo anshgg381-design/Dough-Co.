@@ -234,3 +234,17 @@ export function buildWhatsAppGroupUrl(values: GroupBookingValues): string {
 
   return `https://wa.me/${siteConfig.phone.whatsappNumber}?text=${encodeURIComponent(lines.join('\n'))}`;
 }
+
+export function buildWhatsAppHalfAndHalfUrl(
+  leftPizzaName: string,
+  rightPizzaName: string
+): string {
+  const message = [
+    `Hi ${siteConfig.name}, I would like to order a Half & Half wood-fired pizza.`,
+    `Left Half: ${leftPizzaName.trim()}`,
+    `Right Half: ${rightPizzaName.trim()}`,
+    'Please confirm availability and final price.',
+  ].join('\n');
+
+  return `https://wa.me/${siteConfig.phone.whatsappNumber}?text=${encodeURIComponent(message)}`;
+}

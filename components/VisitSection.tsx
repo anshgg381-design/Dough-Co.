@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import { ArrowUpRight } from 'lucide-react';
+import { ArrowUpRight, Check, Copy } from 'lucide-react';
 import { motion, useReducedMotion } from 'motion/react';
 import { siteConfig } from '@/data/siteConfig';
 import { getLiveOpenStatus, type LiveOpenStatus } from '@/lib/hours';
@@ -42,6 +42,7 @@ const VISIT_LINKS = [
 
 export default function VisitSection() {
   const [status, setStatus] = useState<LiveOpenStatus | null>(null);
+  const [copied, setCopied] = useState(false);
   const prefersReduced = useReducedMotion();
 
   useEffect(() => {
@@ -50,6 +51,16 @@ export default function VisitSection() {
     const timer = window.setInterval(sync, 60_000);
     return () => window.clearInterval(timer);
   }, []);
+
+  const handleCopyAddress = async () => {
+    try {
+      await navigator.clipboard.writeText(siteConfig.address.full);
+      setCopied(true);
+      window.setTimeout(() => setCopied(false), 2200);
+    } catch {
+      // Clipboard unavailable in restricted context
+    }
+  };
 
   return (
     <section
@@ -75,7 +86,31 @@ export default function VisitSection() {
                 {siteConfig.address.line2}
               </address>
 
-              <div className="mt-8">
+              <div className="mt-4 flex items-center gap-4">
+                <button
+                  type="button"
+                  onClick={handleCopyAddress}
+                  data-testid="copy-address-button"
+                  className="inline-flex items-center gap-2 border border-[#0B0A09] bg-[#FFFFFF] px-4 py-2 text-[12px] font-semibold uppercase tracking-[0.08em] text-[#0B0A09] transition-colors duration-200 hover:bg-[#0B0A09] hover:text-[#FFFFFF]"
+                >
+                  {copied ? (
+                    <>
+                      <Check className="w-3.5 h-3.5 text-[#1E6B3A]" />
+                      <span>Address copied</span>
+                    </>
+                  ) : (
+                    <>
+                      <Copy className="w-3.5 h-3.5" />
+                      <span>Copy address</span>
+                    </>
+                  )}
+                </button>
+                <span aria-live="polite" className="sr-only">
+                  {copied ? 'Dough & Co. address copied to clipboard.' : ''}
+                </span>
+              </div>
+
+              <div className="mt-7">
                 <ArchitecturalRule className="bg-[#0B0A09]/25" delay={0.1} />
               </div>
 

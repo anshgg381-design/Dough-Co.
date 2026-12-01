@@ -116,3 +116,34 @@ export function parseMenuCategoryParam(
   }
   return 'all';
 }
+
+export function getCategoryCounts(
+  items: readonly MenuItem[]
+): Record<'all' | MenuCategory, number> {
+  const counts: Record<'all' | MenuCategory, number> = {
+    all: items.length,
+    pizzas: 0,
+    tacos: 0,
+    pastas: 0,
+    plates: 0,
+    burgers: 0,
+    drinks: 0,
+  };
+
+  for (const item of items) {
+    counts[item.category] += 1;
+  }
+
+  return counts;
+}
+
+export function getCategoryHighlights(
+  items: readonly MenuItem[],
+  category: MenuCategory,
+  limit = 3
+): MenuItem[] {
+  const inCategory = items.filter((item) => item.category === category);
+  const withPhotos = inCategory.filter((item) => Boolean(item.image));
+  const rest = inCategory.filter((item) => !item.image);
+  return [...withPhotos, ...rest].slice(0, limit);
+}

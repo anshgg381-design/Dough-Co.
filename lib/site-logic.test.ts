@@ -9,6 +9,7 @@ import {
   generateReservationTimeSlots,
   validateReserveForm,
   buildWhatsAppReserveUrl,
+  buildWhatsAppHalfAndHalfUrl,
 } from '@/lib/hours';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -18,6 +19,8 @@ import {
   formatINR,
   getFeaturedDishesWithImages,
   parseMenuCategoryParam,
+  getCategoryCounts,
+  getCategoryHighlights,
 } from '@/lib/menu-utils';
 
 const BANNED_WORDS = [
@@ -217,4 +220,37 @@ test('parseMenuCategoryParam accepts valid categories and defaults invalid input
   assert.equal(parseMenuCategoryParam(['pastas']), 'pastas');
   assert.equal(parseMenuCategoryParam('unknown'), 'all');
   assert.equal(parseMenuCategoryParam(undefined), 'all');
+});
+
+test('category counts sum to 141 and highlights return real items per category', () => {
+  const counts = getCategoryCounts(MENU_ITEMS);
+  assert.equal(counts.all, 141);
+  assert.equal(counts.pizzas, 20);
+  const sum =
+    counts.pizzas +
+    counts.tacos +
+    counts.pastas +
+    counts.plates +
+    counts.burgers +
+    counts.drinks;
+  assert.equal(sum, 141);
+
+  const pizzaHighlights = getCategoryHighlights(MENU_ITEMS, 'pizzas', 3);
+  assert.equal(pizzaHighlights.length, 3);
+  assert.ok(pizzaHighlights.every((item) => item.category === 'pizzas'));
+});
+
+test('Half & Half WhatsApp URL builder formats both selected pizza halves cleanly', () => {
+  const url = buildWhatsAppHalfAndHalfUrl('Queen Margherita', 'Chicken Pepperoni');
+  assert.ok(url.startsWith('https://wa.me/919050810270?text='));
+  const decoded = decodeURIComponent(url);
+  assert.ok(decoded.includes('Left Half: Queen Margherita'));
+  assert.ok(decoded.includes('Right Half: Chicken Pepperoni'));
+});
+
+test('downloadable menu PDF asset exists on disk and uses a clean download filename', () => {
+  assert.ok(siteConfig.links.menuPdf.endsWith('.pdf'));
+  assert.ok(siteConfig.links.menuPdfFilename.endsWith('.pdf'));
+  const pdfPath = path.join(process.cwd(), 'public', siteConfig.links.menuPdf);
+  assert.equal(fs.existsSync(pdfPath), true, `Missing menu PDF on disk: ${pdfPath}`);
 });

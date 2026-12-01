@@ -3,6 +3,7 @@
 import { useEffect, useState } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
+import { usePathname } from 'next/navigation';
 import { ArrowUpRight, Menu, X } from 'lucide-react';
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 import { siteConfig } from '@/data/siteConfig';
@@ -30,7 +31,9 @@ export default function SiteHeader({
   solidDefault = false,
   onNavigateSection,
 }: SiteHeaderProps) {
+  const pathname = usePathname();
   const [scrolled, setScrolled] = useState(solidDefault);
+  const [activeHash, setActiveHash] = useState<string>('');
   const [mobileOpen, setMobileOpen] = useState(false);
   const [status, setStatus] = useState<LiveOpenStatus | null>(null);
   const prefersReduced = useReducedMotion();
@@ -45,10 +48,22 @@ export default function SiteHeader({
   useEffect(() => {
     if (solidDefault) return;
     let rafId = 0;
+    const sectionIds = ['half-and-half', 'our-space', 'reserve', 'visit'] as const;
+
     const update = () => {
       rafId = 0;
       const next = window.scrollY > 24;
       setScrolled((prev) => (prev === next ? prev : next));
+
+      const probeY = window.scrollY + 180;
+      let current = '';
+      for (const id of sectionIds) {
+        const el = document.getElementById(id);
+        if (el && el.offsetTop <= probeY) {
+          current = `#${id}`;
+        }
+      }
+      setActiveHash((prev) => (prev === current ? prev : current));
     };
     const onScroll = () => {
       if (rafId === 0) {
@@ -64,6 +79,11 @@ export default function SiteHeader({
   }, [solidDefault]);
 
   const isCompact = solidDefault || scrolled;
+
+  const isNavItemActive = (href: string) => {
+    if (href === '/menu') return pathname === '/menu';
+    return pathname === '/' && activeHash === href;
+  };
 
   const resolveHref = (href: string) =>
     solidDefault && href.startsWith('#') ? `/${href}` : href;
@@ -85,7 +105,11 @@ export default function SiteHeader({
       }`}
     >
       {/* Architectural boxed grid navigation bar inspired by lepainquotidien.com */}
-      <div className="relative mx-auto max-w-[1392px] border border-[#0B0A09] bg-[#FFFFFF] text-[#0B0A09]">
+      <div
+        className={`relative mx-auto max-w-[1392px] border border-[#0B0A09] bg-[#FFFFFF] text-[#0B0A09] transition-shadow duration-300 ${
+          isCompact ? 'shadow-[0_12px_30px_rgba(11,10,9,0.09)]' : ''
+        }`}
+      >
         {/* Desktop architectural cell grid */}
         <div
           className={`hidden lg:grid grid-cols-[1fr_auto_1fr] items-stretch divide-x divide-[#0B0A09] transition-[height] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
@@ -99,14 +123,20 @@ export default function SiteHeader({
           >
             {LEFT_LINKS.map((item) => {
               const href = resolveHref(item.href);
-              const cellClass =
-                'group/nav relative flex items-center justify-center px-4 text-[14px] font-medium tracking-[0.02em] text-[#0B0A09] whitespace-nowrap transition-colors duration-200 hover:bg-[#FAF7F2] hover:text-[#8C6200]';
+              const active = isNavItemActive(item.href);
+              const cellClass = `group/nav relative flex items-center justify-center px-4 text-[14px] font-medium tracking-[0.02em] whitespace-nowrap transition-colors duration-200 ${
+                active
+                  ? 'bg-[#FAF7F2] text-[#8C6200] font-semibold'
+                  : 'text-[#0B0A09] hover:bg-[#FAF7F2] hover:text-[#8C6200]'
+              }`;
               const innerLabel = (
                 <span className="relative py-0.5">
                   <span>{item.label}</span>
                   <span
                     aria-hidden="true"
-                    className="pointer-events-none absolute inset-x-0 bottom-0 h-[1.5px] origin-left scale-x-0 bg-[#D99B00] transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover/nav:scale-x-100"
+                    className={`pointer-events-none absolute inset-x-0 bottom-0 h-[1.5px] origin-left bg-[#D99B00] transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+                      active ? 'scale-x-100' : 'scale-x-0 group-hover/nav:scale-x-100'
+                    }`}
                   />
                 </span>
               );
@@ -114,6 +144,7 @@ export default function SiteHeader({
                 <Link
                   key={item.href}
                   href={href}
+                  aria-current={active ? 'page' : undefined}
                   onClick={() => handleLinkClick(item.href)}
                   className={cellClass}
                 >
@@ -163,22 +194,31 @@ export default function SiteHeader({
 
           {/* Right cells: Reserve, Visit, and Order on Zomato primary action */}
           <div className="grid grid-cols-[1fr_1fr_1.35fr] divide-x divide-[#0B0A09]">
-            {RIGHT_LINKS.map((item) => (
-              <a
-                key={item.href}
-                href={resolveHref(item.href)}
-                onClick={() => handleLinkClick(item.href)}
-                className="group/nav relative flex items-center justify-center px-4 text-[14px] font-medium tracking-[0.02em] text-[#0B0A09] whitespace-nowrap transition-colors duration-200 hover:bg-[#FAF7F2] hover:text-[#8C6200]"
-              >
-                <span className="relative py-0.5">
-                  <span>{item.label}</span>
-                  <span
-                    aria-hidden="true"
-                    className="pointer-events-none absolute inset-x-0 bottom-0 h-[1.5px] origin-left scale-x-0 bg-[#D99B00] transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover/nav:scale-x-100"
-                  />
-                </span>
-              </a>
-            ))}
+            {RIGHT_LINKS.map((item) => {
+              const active = isNavItemActive(item.href);
+              return (
+                <a
+                  key={item.href}
+                  href={resolveHref(item.href)}
+                  onClick={() => handleLinkClick(item.href)}
+                  className={`group/nav relative flex items-center justify-center px-4 text-[14px] font-medium tracking-[0.02em] whitespace-nowrap transition-colors duration-200 ${
+                    active
+                      ? 'bg-[#FAF7F2] text-[#8C6200] font-semibold'
+                      : 'text-[#0B0A09] hover:bg-[#FAF7F2] hover:text-[#8C6200]'
+                  }`}
+                >
+                  <span className="relative py-0.5">
+                    <span>{item.label}</span>
+                    <span
+                      aria-hidden="true"
+                      className={`pointer-events-none absolute inset-x-0 bottom-0 h-[1.5px] origin-left bg-[#D99B00] transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+                        active ? 'scale-x-100' : 'scale-x-0 group-hover/nav:scale-x-100'
+                      }`}
+                    />
+                  </span>
+                </a>
+              );
+            })}
 
             <a
               href={siteConfig.links.zomato}

@@ -97,10 +97,10 @@ export function StaggeredSection({
 
   return (
     <motion.div
-      initial={{ opacity: 0, y: 22 }}
+      initial={{ opacity: 0, y: 18 }}
       whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.04, margin: '0px 0px -32px 0px' }}
-      transition={{ duration: 0.58, ease: EDITORIAL_EASE }}
+      viewport={{ once: true, amount: 'some' }}
+      transition={{ duration: 0.54, ease: EDITORIAL_EASE }}
       className={className}
     >
       {children}

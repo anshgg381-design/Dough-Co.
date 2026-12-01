@@ -206,6 +206,34 @@ export default function ReserveSection() {
                   </span>
                 </button>
               </div>
+
+              {/* Clean architectural dining notes balancing the left column */}
+              <dl className="mt-8 pt-6 border-t border-[#0B0A09]/15 space-y-3 text-[14px]">
+                <div className="flex items-baseline justify-between gap-4">
+                  <dt className="text-[12px] font-semibold uppercase tracking-[0.12em] text-[#6B655D]">
+                    Location
+                  </dt>
+                  <dd className="text-right font-medium text-[#0B0A09]">
+                    Model Town, next to IDFC Bank
+                  </dd>
+                </div>
+                <div className="flex items-baseline justify-between gap-4">
+                  <dt className="text-[12px] font-semibold uppercase tracking-[0.12em] text-[#6B655D]">
+                    Hours
+                  </dt>
+                  <dd className="text-right font-medium tabular-nums text-[#0B0A09]">
+                    Mon–Thu 12–11 PM · Fri–Sun 12–12 AM
+                  </dd>
+                </div>
+                <div className="flex items-baseline justify-between gap-4">
+                  <dt className="text-[12px] font-semibold uppercase tracking-[0.12em] text-[#6B655D]">
+                    Confirmation
+                  </dt>
+                  <dd className="text-right font-medium text-[#0B0A09]">
+                    Direct via WhatsApp or phone
+                  </dd>
+                </div>
+              </dl>
             </RevealBlock>
           </div>
 
@@ -286,12 +314,42 @@ export default function ReserveSection() {
                 </div>
 
                 <div>
-                  <label
-                    htmlFor="reserve-guests"
-                    className="block text-[12px] font-semibold uppercase tracking-[0.12em] text-[#0B0A09] mb-2"
-                  >
-                    {mode === 'group' ? 'Party Size (6–60)' : 'Guests'}
-                  </label>
+                  <div className="flex items-center justify-between gap-2 mb-2">
+                    <label
+                      htmlFor="reserve-guests"
+                      className="block text-[12px] font-semibold uppercase tracking-[0.12em] text-[#0B0A09]"
+                    >
+                      {mode === 'group' ? 'Party Size (6–60)' : 'Guests'}
+                    </label>
+                    <div
+                      aria-label="Quick guest count presets"
+                      className="inline-flex items-center gap-1"
+                    >
+                      {(mode === 'group'
+                        ? ['8', '12', '20', '30']
+                        : ['2', '4', '6', '8']
+                      ).map((preset) => {
+                        const active = guests === preset;
+                        return (
+                          <button
+                            key={preset}
+                            type="button"
+                            onClick={() => {
+                              setGuests(preset);
+                              setSubmittedUrl(null);
+                            }}
+                            className={`px-2 py-0.5 text-[11px] font-semibold tabular-nums border transition-colors ${
+                              active
+                                ? 'border-[#0B0A09] bg-[#0B0A09] text-[#FFFFFF]'
+                                : 'border-[#0B0A09]/30 bg-[#FAF7F2] text-[#0B0A09] hover:border-[#0B0A09]'
+                            }`}
+                          >
+                            {preset}
+                          </button>
+                        );
+                      })}
+                    </div>
+                  </div>
                   <input
                     id="reserve-guests"
                     name="guests"

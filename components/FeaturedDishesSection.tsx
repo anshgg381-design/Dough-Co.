@@ -1,9 +1,12 @@
 'use client';
 
 import Image from 'next/image';
+import Link from 'next/link';
+import { ArrowRight, Download } from 'lucide-react';
 import { motion, useReducedMotion } from 'motion/react';
 import { MENU_ITEMS, type DietaryType } from '@/data/menu';
 import { menuImagesByPath } from '@/data/images';
+import { siteConfig } from '@/data/siteConfig';
 import { formatINR, getFeaturedDishesWithImages } from '@/lib/menu-utils';
 import {
   EDITORIAL_EASE,
@@ -88,44 +91,60 @@ export default function FeaturedDishesSection() {
                 }}
                 className="group relative border-r border-b border-[#0B0A09] bg-[#FFFFFF] flex flex-col transition-colors duration-300 hover:bg-[#FAF7F2]"
               >
-                <div className="relative aspect-[3/2] w-full overflow-hidden border-b border-[#0B0A09] bg-[#EFE9DF]">
-                  <HoverScaleFrame scale={1.06}>
-                    <Image
-                      src={photo}
-                      alt={dish.name}
-                      fill
-                      loading="eager"
-                      decoding="async"
-                      quality={78}
-                      sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 460px"
-                      placeholder="blur"
-                      referrerPolicy="no-referrer"
-                      className="object-cover"
-                    />
-                  </HoverScaleFrame>
-                </div>
+                <Link
+                  href={`/menu?category=${dish.category}`}
+                  data-cursor="view"
+                  data-cursor-label="MENU"
+                  className="flex flex-1 flex-col focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#D99B00]"
+                >
+                  <div className="relative aspect-[3/2] w-full overflow-hidden border-b border-[#0B0A09] bg-[#EFE9DF]">
+                    <HoverScaleFrame scale={1.06}>
+                      <Image
+                        src={photo}
+                        alt={dish.name}
+                        fill
+                        loading="eager"
+                        decoding="async"
+                        quality={78}
+                        sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 460px"
+                        placeholder="blur"
+                        referrerPolicy="no-referrer"
+                        className="object-cover"
+                      />
+                    </HoverScaleFrame>
+                  </div>
 
-                <div className="p-6 sm:p-7 flex-1 flex flex-col justify-between">
-                  <div>
-                    <div className="flex items-start justify-between gap-4">
-                      <div className="flex items-start gap-2.5 min-w-0">
-                        <DietaryMark type={dish.dietary} />
-                        <h3 className="text-[18px] font-semibold leading-snug text-[#0B0A09] transition-colors duration-200 group-hover:text-[#8C6200]">
-                          {dish.name}
-                        </h3>
+                  <div className="p-6 sm:p-7 flex-1 flex flex-col justify-between gap-5">
+                    <div>
+                      <p className="mb-2 text-[11px] font-semibold uppercase tracking-[0.16em] text-[#8C6200]">
+                        {dish.subCategory}
+                      </p>
+
+                      <div className="flex items-start justify-between gap-4">
+                        <div className="flex items-start gap-2.5 min-w-0">
+                          <DietaryMark type={dish.dietary} />
+                          <h3 className="text-[18px] font-semibold leading-snug text-[#0B0A09] transition-colors duration-200 group-hover:text-[#8C6200]">
+                            {dish.name}
+                          </h3>
+                        </div>
+                        <span className="text-[16px] font-semibold tabular-nums text-[#0B0A09] shrink-0 transition-transform duration-200 group-hover:scale-105 group-hover:text-[#8C6200]">
+                          {formatINR(dish.price)}
+                        </span>
                       </div>
-                      <span className="text-[16px] font-semibold tabular-nums text-[#0B0A09] shrink-0 transition-transform duration-200 group-hover:scale-105 group-hover:text-[#8C6200]">
-                        {formatINR(dish.price)}
-                      </span>
+
+                      {dish.description.length > 0 && (
+                        <p className="mt-3 pl-[24px] text-[14px] leading-relaxed text-[#46423D]">
+                          {dish.description}
+                        </p>
+                      )}
                     </div>
 
-                    {dish.description.length > 0 && (
-                      <p className="mt-3 pl-[24px] text-[14px] leading-relaxed text-[#46423D]">
-                        {dish.description}
-                      </p>
-                    )}
+                    <div className="pt-4 border-t border-[#0B0A09]/12 flex items-center justify-between text-[12px] font-semibold uppercase tracking-[0.1em] text-[#46423D] group-hover:text-[#0B0A09] transition-colors">
+                      <span>See in {dish.categoryLabel}</span>
+                      <ArrowRight className="w-3.5 h-3.5 text-[#8C6200] transition-transform duration-200 group-hover:translate-x-1" />
+                    </div>
                   </div>
-                </div>
+                </Link>
 
                 <span
                   aria-hidden="true"
@@ -136,10 +155,28 @@ export default function FeaturedDishesSection() {
           })}
         </ul>
 
-        <RevealBlock delay={0.1} className="mt-12 lg:mt-14 flex justify-center">
+        <RevealBlock
+          delay={0.1}
+          className="mt-12 lg:mt-14 flex flex-wrap items-center justify-center gap-4"
+        >
           <TicketButton href="/menu" variant="ink">
             See all {MENU_ITEMS.length} menu items
           </TicketButton>
+          <a
+            href={siteConfig.links.menuPdf}
+            download={siteConfig.links.menuPdfFilename}
+            data-testid="home-download-menu-pdf"
+            className="group relative inline-flex items-center justify-center gap-2.5 overflow-hidden rounded-none border border-[#0B0A09] bg-[#FFFFFF] px-7 py-3.5 text-[14px] font-semibold tracking-[0.04em] text-[#0B0A09] transition-colors duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:text-[#FFFFFF] whitespace-nowrap shrink-0"
+          >
+            <span
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-0 translate-y-full bg-[#0B0A09] transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-y-0"
+            />
+            <span className="relative z-10 inline-flex items-center gap-2.5">
+              <Download className="w-4 h-4 shrink-0" />
+              <span>Download Menu (PDF)</span>
+            </span>
+          </a>
         </RevealBlock>
       </div>
     </section>

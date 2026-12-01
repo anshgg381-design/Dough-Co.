@@ -105,14 +105,14 @@ export default function CustomCursor() {
         return;
       }
 
-      if (target.closest(INTERACTIVE_SELECTOR)) {
-        setCursorVariant('interactive');
-        return;
-      }
-
       const viewEl = target.closest<HTMLElement>('[data-cursor="view"]');
       if (viewEl) {
         setCursorVariant('view', viewEl.dataset.cursorLabel || 'VIEW');
+        return;
+      }
+
+      if (target.closest(INTERACTIVE_SELECTOR)) {
+        setCursorVariant('interactive');
         return;
       }
 
