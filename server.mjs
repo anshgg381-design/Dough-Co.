@@ -109,10 +109,7 @@ async function handleInstagramApi(res) {
 }
 
 async function handleLocationApi(res) {
-  const mapsApiKey =
-    process.env.GOOGLE_MAPS_API_KEY?.trim() ||
-    process.env.NEXT_PUBLIC_GOOGLE_MAPS_API_KEY?.trim() ||
-    '';
+  const mapsApiKey = process.env.GOOGLE_MAPS_API_KEY?.trim() || '';
 
   if (!mapsApiKey) {
     return sendJson(res, 200, {
