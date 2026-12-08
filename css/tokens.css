@@ -1,0 +1,227 @@
+/* ==========================================================================
+   Dough & Co. — Design Tokens, Reset & Base Typography
+   Pure CSS architecture preserving the exact Dough & Co. brand palette & fonts.
+   ========================================================================== */
+
+:root {
+  /* Surfaces */
+  --color-canvas: #FAF7F2;
+  --color-alabaster: #F5F2EB;
+  --color-stone: #EAE4DA;
+  --color-white: #FFFFFF;
+  --color-photo-bg: #EFE9DF;
+  --color-photo-warm: #ECE6DC;
+  --color-dark-surface: #0B0A09;
+  --color-dark-card: #12100E;
+  --color-dark-input: #161412;
+  --color-dark-photo: #1A1816;
+
+  /* Ink & Accents */
+  --color-ink: #0B0A09;
+  --color-ink-secondary: #46423D;
+  --color-ink-muted: #6B655D;
+  --color-gold: #D99B00;
+  --color-gold-bright: #F5C300;
+  --color-gold-deep: #8C6200;
+
+  /* FSSAI Dietary Indicators */
+  --color-veg: #1E6B3A;
+  --color-veg-light: #54C47C;
+  --color-egg: #9A5B13;
+  --color-nonveg: #B93124;
+  --color-nonveg-light: #E86C5F;
+
+  /* Typography */
+  --font-sans: 'DM Sans', ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-display: 'Antonio', ui-sans-serif, system-ui, sans-serif;
+  --font-script: 'Caveat', cursive;
+
+  /* Motion */
+  --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
+
+  /* Layout */
+  --container-wide: 1392px;
+  --container-mid: 1280px;
+  --container-builder: 1160px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  border-width: 0;
+  border-style: solid;
+  border-color: var(--color-ink);
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+  line-height: 1.5;
+}
+
+body {
+  margin: 0;
+  background-color: var(--color-canvas);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: clip;
+}
+
+::selection {
+  background-color: var(--color-ink);
+  color: var(--color-gold-bright);
+}
+
+h1,
+h2,
+h3,
+h4,
+p,
+figure,
+blockquote,
+dl,
+dd,
+ul,
+ol {
+  margin: 0;
+}
+
+ul,
+ol {
+  padding: 0;
+  list-style: none;
+}
+
+h1,
+h2,
+h3 {
+  text-wrap: balance;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+  margin: 0;
+  padding: 0;
+  background: transparent;
+}
+
+button {
+  cursor: pointer;
+}
+
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-ink);
+  outline-offset: 3px;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.page-shell {
+  min-height: 100vh;
+  color: var(--color-ink);
+}
+
+.container-wide {
+  width: 100%;
+  max-width: var(--container-wide);
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 12px;
+  padding-right: 12px;
+}
+
+.container-mid {
+  width: 100%;
+  max-width: var(--container-mid);
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 20px;
+  padding-right: 20px;
+}
+
+@media (min-width: 1024px) {
+  .container-wide {
+    padding-left: 24px;
+    padding-right: 24px;
+  }
+
+  .container-mid {
+    padding-left: 32px;
+    padding-right: 32px;
+  }
+}
+
+.icon {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+}
+
+.icon-sm {
+  width: 14px;
+  height: 14px;
+  flex-shrink: 0;
+}
+
+.icon-xs {
+  width: 12px;
+  height: 12px;
+  flex-shrink: 0;
+}
+
+.icon-md {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+}
+
+.hidden {
+  display: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}

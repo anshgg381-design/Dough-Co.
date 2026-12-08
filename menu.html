@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Menu — Dough &amp; Co. | Model Town, Panipat</title>
+    <meta
+      name="description"
+      content="Full menu and prices for Dough &amp; Co. in Model Town, Panipat — pizzas, tacos, pasta, small plates, burgers, coffee and drinks."
+    />
+    <meta property="og:title" content="Menu — Dough &amp; Co. | Model Town, Panipat" />
+    <meta
+      property="og:description"
+      content="Full menu and prices for Dough &amp; Co. in Model Town, Panipat — pizzas, tacos, pasta, small plates, burgers, coffee and drinks."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="en_IN" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Antonio:wght@600;700&family=Caveat:wght@500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap"
+    />
+    <link rel="stylesheet" href="css/tokens.css" />
+    <link rel="stylesheet" href="css/components.css" />
+    <link rel="stylesheet" href="css/menu.css" />
+  </head>
+  <body>
+    <div id="maps-quota-banner" role="alert" class="maps-quota-banner hidden">
+      Google Maps API quota exceeded or key restricted. Interactive map temporarily unavailable.
+      <a href="https://share.google/Fdg0BCh6dNpIWOQpK" target="_blank" rel="noopener noreferrer">Open location on Google Maps</a>.
+    </div>
+
+    <div aria-hidden="true" class="scroll-progress-track">
+      <div id="scroll-progress-bar" class="scroll-progress-bar"></div>
+    </div>
+
+    <div class="page-shell">
+      <!-- Architectural Boxed Grid Header (Compact Subpage Mode) -->
+      <header data-testid="site-header" data-scrolled="true" class="site-header">
+        <div class="site-header__box">
+          <div class="site-header__desktop">
+            <nav aria-label="Primary navigation" class="site-header__nav-left">
+              <a href="menu.html" data-nav-key="menu" aria-current="page" class="site-header__link is-active">
+                <span class="site-header__link-label">
+                  <span>Menu</span>
+                  <span aria-hidden="true" class="site-header__link-underline"></span>
+                </span>
+              </a>
+              <a href="index.html#half-and-half" class="site-header__link">
+                <span class="site-header__link-label">
+                  <span>Half &amp; Half</span>
+                  <span aria-hidden="true" class="site-header__link-underline"></span>
+                </span>
+              </a>
+              <a href="index.html#our-space" class="site-header__link">
+                <span class="site-header__link-label">
+                  <span>Our space</span>
+                  <span aria-hidden="true" class="site-header__link-underline"></span>
+                </span>
+              </a>
+            </nav>
+
+            <a href="index.html" aria-label="Dough &amp; Co. home" class="site-header__crest-link">
+              <span class="site-header__crest">
+                <img
+                  src="assets/aistudio/images_6acbbc21.jpeg"
+                  alt="Dough &amp; Co."
+                  loading="eager"
+                  decoding="async"
+                  referrerpolicy="no-referrer"
+                />
+              </span>
+            </a>
+
+            <div class="site-header__nav-right">
+              <a href="index.html#reserve" class="site-header__link">
+                <span class="site-header__link-label">
+                  <span>Reserve</span>
+                  <span aria-hidden="true" class="site-header__link-underline"></span>
+                </span>
+              </a>
+              <a href="index.html#visit" class="site-header__link">
+                <span class="site-header__link-label">
+                  <span>Visit</span>
+                  <span aria-hidden="true" class="site-header__link-underline"></span>
+                </span>
+              </a>
+              <a
+                href="https://www.zomato.com/panipat/dough-co-model-town/order"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="site-header__order-cta"
+              >
+                <span aria-hidden="true" class="site-header__order-wipe"></span>
+                <span class="site-header__order-inner">
+                  <span>Order on Zomato</span>
+                  <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon">
+                    <path d="M7 7h10v10" /><path d="M7 17 17 7" />
+                  </svg>
+                </span>
+              </a>
+            </div>
+          </div>
+
+          <div class="site-header__mobile-bar">
+            <button
+              id="mobile-menu-toggle"
+              type="button"
+              aria-label="Open navigation menu"
+              aria-expanded="false"
+              class="site-header__menu-btn"
+            >
+              <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon-md">
+                <line x1="4" x2="20" y1="12" y2="12" />
+                <line x1="4" x2="20" y1="6" y2="6" />
+                <line x1="4" x2="20" y1="18" y2="18" />
+              </svg>
+            </button>
+
+            <a href="index.html" aria-label="Dough &amp; Co. home" class="site-header__mobile-crest-link">
+              <span class="site-header__mobile-crest">
+                <img
+                  src="assets/aistudio/images_6acbbc21.jpeg"
+                  alt="Dough &amp; Co."
+                  loading="eager"
+                  decoding="async"
+                  referrerpolicy="no-referrer"
+                />
+              </span>
+            </a>
+
+            <a
+              href="https://www.zomato.com/panipat/dough-co-model-town/order"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="site-header__mobile-order"
+            >
+              <span>Order</span>
+              <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon-sm">
+                <path d="M7 7h10v10" /><path d="M7 17 17 7" />
+              </svg>
+            </a>
+          </div>
+
+          <nav id="mobile-nav-drawer" aria-label="Mobile navigation" class="site-header__drawer hidden">
+            <div class="site-header__drawer-list">
+              <div class="site-header__drawer-item"><a href="menu.html" class="site-header__drawer-link">Menu</a></div>
+              <div class="site-header__drawer-item"><a href="index.html#half-and-half" class="site-header__drawer-link">Half &amp; Half</a></div>
+              <div class="site-header__drawer-item"><a href="index.html#our-space" class="site-header__drawer-link">Our space</a></div>
+              <div class="site-header__drawer-item"><a href="index.html#reserve" class="site-header__drawer-link">Reserve</a></div>
+              <div class="site-header__drawer-item"><a href="index.html#visit" class="site-header__drawer-link">Visit</a></div>
+            </div>
+            <div class="site-header__drawer-meta">
+              <p id="mobile-drawer-status" class="site-header__drawer-status tabular-nums">Open daily from 12:00 PM</p>
+              <a href="tel:+919050810270" class="site-header__drawer-phone tabular-nums">+91 90508 10270</a>
+            </div>
+          </nav>
+        </div>
+      </header>
+
+      <main>
+        <section id="menu" aria-labelledby="full-menu-heading" data-print-preview="false" class="menu-section">
+          <!-- Print-only & Print-Preview Editorial Broadsheet Masthead -->
+          <div data-testid="printable-menu-masthead" class="print-masthead">
+            <div class="print-masthead__top">
+              <div>
+                <p class="print-masthead__desc">Pizzeria, taqueria and coffee bar</p>
+                <h2 class="print-masthead__title">Dough &amp; Co. — FULL MENU</h2>
+                <p class="print-masthead__addr">
+                  230-R, Ground Floor, next to IDFC Bank, near Ram Lal Chowk, Model Town, Panipat, Haryana 132103 · +91 90508 10270
+                </p>
+              </div>
+              <div class="print-masthead__meta tabular-nums">
+                <p id="print-masthead-summary" class="print-masthead__meta-strong">All · 141 items (INR)</p>
+                <p>Mon–Thu 12:00 PM–11:00 PM · Fri–Sun 12:00 PM–12:00 AM</p>
+              </div>
+            </div>
+
+            <div class="print-masthead__bar">
+              <p class="print-masthead__hint">
+                Showing compact editorial paper layout ready for printing or PDF export.
+              </p>
+              <div class="print-masthead__actions">
+                <a
+                  href="assets/aistudio/_Dough___Co._Menu__1__compressed_d243a0ba.pdf"
+                  download="Dough-and-Co-Menu.pdf"
+                  class="menu-action-btn menu-action-btn--gold"
+                >
+                  <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon-sm">
+                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /><polyline points="7 10 12 15 17 10" /><line x1="12" x2="12" y1="15" y2="3" />
+                  </svg>
+                  <span>Download PDF</span>
+                </a>
+                <button type="button" data-action="print-menu" class="menu-action-btn menu-action-btn--ink">
+                  <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon-sm">
+                    <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2" /><path d="M6 9V3a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v6" /><rect x="6" y="14" width="12" height="8" rx="1" />
+                  </svg>
+                  <span>Print / Save PDF</span>
+                </button>
+                <button type="button" data-testid="exit-print-preview" class="menu-action-btn menu-action-btn--outline">
+                  <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon-sm">
+                    <path d="M18 6 6 18" /><path d="m6 6 12 12" />
+                  </svg>
+                  <span>Interactive menu</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Interactive Header -->
+          <div class="menu-interactive-header container-mid">
+            <div class="menu-header-grid">
+              <div class="menu-header-left">
+                <div class="script-heading script-heading--left reveal-on-scroll">
+                  <span aria-hidden="true" class="script-heading__script">Dough &amp; Co.</span>
+                  <div class="script-heading__title-wrap">
+                    <h1 id="full-menu-heading" class="script-heading__title">THE MENU</h1>
+                  </div>
+                </div>
+              </div>
+
+              <div class="menu-header-right reveal-on-scroll" data-reveal-delay="60">
+                <p data-testid="menu-item-count" class="menu-item-count tabular-nums">141 of 141 items</p>
+
+                <a
+                  href="assets/aistudio/_Dough___Co._Menu__1__compressed_d243a0ba.pdf"
+                  download="Dough-and-Co-Menu.pdf"
+                  data-testid="download-menu-pdf"
+                  class="menu-action-btn menu-action-btn--ink"
+                >
+                  <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon-sm">
+                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /><polyline points="7 10 12 15 17 10" /><line x1="12" x2="12" y1="15" y2="3" />
+                  </svg>
+                  <span>Download Menu (PDF)</span>
+                </a>
+
+                <button type="button" data-testid="toggle-print-preview" class="menu-action-btn menu-action-btn--outline">
+                  <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon-sm">
+                    <path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z" /><path d="M14 2v4a2 2 0 0 0 2 2h4" /><path d="M10 9H8" /><path d="M16 13H8" /><path d="M16 17H8" />
+                  </svg>
+                  <span>Printable view</span>
+                </button>
+
+                <button type="button" data-testid="print-menu-button" data-action="print-menu" class="menu-action-btn menu-action-btn--outline">
+                  <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon-sm">
+                    <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2" /><path d="M6 9V3a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v6" /><rect x="6" y="14" width="12" height="8" rx="1" />
+                  </svg>
+                  <span>Print</span>
+                </button>
+
+                <a
+                  href="https://www.zomato.com/panipat/dough-co-model-town/order"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="menu-zomato-link"
+                >
+                  <span>Order delivery on Zomato</span>
+                  <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon">
+                    <path d="M7 7h10v10" /><path d="M7 17 17 7" />
+                  </svg>
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Sticky Category Tabs, Search & Dietary Bar -->
+          <div class="menu-sticky-bar">
+            <div class="container-mid">
+              <div id="menu-tabs" role="tablist" aria-label="Menu categories" class="menu-tabs no-scrollbar"></div>
+
+              <div class="menu-controls-row">
+                <div class="menu-search-wrap">
+                  <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon menu-search-icon">
+                    <circle cx="11" cy="11" r="8" /><path d="m21 21-4.3-4.3" />
+                  </svg>
+                  <input
+                    id="menu-search-input"
+                    type="search"
+                    aria-label="Search menu items"
+                    placeholder="Search pizzas, tacos, coffee..."
+                    class="menu-search-input"
+                  />
+                  <button id="menu-search-clear" type="button" aria-label="Clear search" class="menu-search-clear hidden">
+                    <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon-sm">
+                      <path d="M18 6 6 18" /><path d="m6 6 12 12" />
+                    </svg>
+                  </button>
+                </div>
+
+                <div class="menu-diet-controls">
+                  <div aria-label="Dietary key" class="fssai-legend">
+                    <span class="fssai-legend__item">
+                      <span class="dietary-mark dietary-mark--veg"><span class="dietary-mark__dot"></span></span>
+                      <span>Veg</span>
+                    </span>
+                    <span class="fssai-legend__item">
+                      <span class="dietary-mark dietary-mark--egg"><span class="dietary-mark__dot"></span></span>
+                      <span>Egg</span>
+                    </span>
+                    <span class="fssai-legend__item">
+                      <span class="dietary-mark dietary-mark--non-veg"><span class="dietary-mark__dot"></span></span>
+                      <span>Non-veg</span>
+                    </span>
+                  </div>
+
+                  <div id="diet-toggle-group" role="group" aria-label="Filter by diet" class="diet-toggle-group"></div>
+                </div>
+              </div>
+
+              <nav id="menu-jump-bar" aria-label="Jump to menu section" class="menu-jump-bar no-scrollbar hidden"></nav>
+            </div>
+          </div>
+
+          <!-- Two-Column Editorial Menu List -->
+          <div id="menu-list-root" class="container-mid menu-list-container"></div>
+
+          <!-- Floating Back-to-Top Button -->
+          <button
+            id="menu-back-to-top"
+            type="button"
+            aria-label="Scroll back to top of menu"
+            class="menu-back-to-top"
+          >
+            <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon-sm">
+              <path d="m5 12 7-7 7 7" /><path d="M12 19V5" />
+            </svg>
+            <span>Top</span>
+          </button>
+        </section>
+      </main>
+
+      <!-- Architectural Site Footer (Subpage Mode) -->
+      <footer class="site-footer">
+        <div class="container-mid">
+          <div class="site-footer__top">
+            <div class="site-footer__brand">
+              <a href="index.html" aria-label="Dough &amp; Co. home" class="site-footer__crest-link">
+                <span class="site-footer__crest">
+                  <img
+                    src="assets/aistudio/images_6acbbc21.jpeg"
+                    alt="Dough &amp; Co."
+                    loading="eager"
+                    decoding="async"
+                    referrerpolicy="no-referrer"
+                  />
+                </span>
+              </a>
+              <div>
+                <p class="site-footer__script">Model Town, Panipat</p>
+                <p class="site-footer__title">Dough &amp; Co.</p>
+                <p class="site-footer__address">230-R, Ground Floor, next to IDFC Bank, Model Town, Panipat</p>
+              </div>
+            </div>
+
+            <div class="site-footer__hours-wrap tabular-nums">
+              <div class="site-footer__hours-text">
+                <p class="site-footer__hours-label">Opening Hours</p>
+                <p class="site-footer__hours-value">Mon–Thu 12:00 PM–11:00 PM · Fri–Sun 12:00 PM–12:00 AM</p>
+              </div>
+              <button id="footer-back-to-top" type="button" aria-label="Back to top" class="site-footer__top-btn">
+                <span>Top</span>
+                <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon-sm">
+                  <path d="m5 12 7-7 7 7" /><path d="M12 19V5" />
+                </svg>
+              </button>
+            </div>
+          </div>
+
+          <nav aria-label="Footer navigation" class="site-footer__cols">
+            <div>
+              <h2 class="site-footer__col-heading">EXPLORE</h2>
+              <ul class="site-footer__links">
+                <li><a href="menu.html" class="site-footer__link">Full menu</a></li>
+                <li><a href="index.html#featured-dishes" class="site-footer__link">Best dishes</a></li>
+                <li><a href="index.html#half-and-half" class="site-footer__link">Half &amp; Half builder</a></li>
+                <li><a href="index.html#our-space" class="site-footer__link">Our space</a></li>
+                <li>
+                  <a
+                    href="assets/aistudio/_Dough___Co._Menu__1__compressed_d243a0ba.pdf"
+                    download="Dough-and-Co-Menu.pdf"
+                    data-testid="footer-download-menu-pdf"
+                    class="site-footer__link site-footer__link--pdf"
+                  >
+                    <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon-sm">
+                      <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /><polyline points="7 10 12 15 17 10" /><line x1="12" x2="12" y1="15" y2="3" />
+                    </svg>
+                    <span>Download menu (PDF)</span>
+                  </a>
+                </li>
+              </ul>
+            </div>
+
+            <div>
+              <h2 class="site-footer__col-heading">DINING</h2>
+              <ul class="site-footer__links">
+                <li><a href="index.html#reviews" class="site-footer__link">Guest reviews</a></li>
+                <li><a href="index.html#instagram" class="site-footer__link">Instagram feed</a></li>
+                <li><a href="index.html#reserve" class="site-footer__link">Reserve a table</a></li>
+                <li><a href="index.html#visit" class="site-footer__link">Visit &amp; hours</a></li>
+              </ul>
+            </div>
+
+            <div>
+              <h2 class="site-footer__col-heading">CONNECT</h2>
+              <ul class="site-footer__links">
+                <li>
+                  <a href="https://www.zomato.com/panipat/dough-co-model-town/order" target="_blank" rel="noopener noreferrer" class="site-footer__link">
+                    <span>Order on Zomato</span>
+                    <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon-sm"><path d="M7 7h10v10" /><path d="M7 17 17 7" /></svg>
+                  </a>
+                </li>
+                <li>
+                  <a href="https://share.google/Fdg0BCh6dNpIWOQpK" target="_blank" rel="noopener noreferrer" class="site-footer__link">
+                    <span>Google Maps</span>
+                    <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon-sm"><path d="M7 7h10v10" /><path d="M7 17 17 7" /></svg>
+                  </a>
+                </li>
+                <li>
+                  <a href="https://www.instagram.com/doughandco_india/?hl=en" target="_blank" rel="noopener noreferrer" class="site-footer__link">
+                    <span>@doughandco_india</span>
+                    <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon-sm"><path d="M7 7h10v10" /><path d="M7 17 17 7" /></svg>
+                  </a>
+                </li>
+                <li>
+                  <a href="tel:+919050810270" class="site-footer__link tabular-nums">
+                    <span>+91 90508 10270</span>
+                  </a>
+                </li>
+              </ul>
+            </div>
+          </nav>
+
+          <div class="site-footer__bottom tabular-nums">
+            <p>© <span id="footer-year">2026</span> Dough &amp; Co. All rights reserved.</p>
+            <p>Pizzeria, taqueria and coffee bar</p>
+          </div>
+        </div>
+      </footer>
+
+      <!-- Mobile Fixed Bottom Action Bar -->
+      <div data-testid="mobile-action-bar" class="mobile-action-bar">
+        <div class="mobile-action-bar__grid">
+          <a href="tel:+919050810270" class="mobile-action-bar__link">
+            <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon">
+              <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
+            </svg>
+            <span>Call</span>
+          </a>
+
+          <a href="https://share.google/Fdg0BCh6dNpIWOQpK" target="_blank" rel="noopener noreferrer" class="mobile-action-bar__link">
+            <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon">
+              <path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0" />
+              <circle cx="12" cy="10" r="3" />
+            </svg>
+            <span>Directions</span>
+          </a>
+
+          <a href="https://www.zomato.com/panipat/dough-co-model-town/order" target="_blank" rel="noopener noreferrer" class="mobile-action-bar__link mobile-action-bar__link--order">
+            <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon">
+              <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z" />
+              <path d="M3 6h18" />
+              <path d="M16 10a4 4 0 0 1-8 0" />
+            </svg>
+            <span>Order</span>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <script type="module" src="js/pages/menu.js"></script>
+  </body>
+</html>
